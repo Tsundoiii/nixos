@@ -11,6 +11,7 @@
     gvfs.enable = true;
     automatic-timezoned.enable = true;
     xserver.enable = true;
+    blueman.enable = true;
 
     pipewire = {
       enable = true;

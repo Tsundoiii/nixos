@@ -4,6 +4,7 @@
   environment.systemPackages = with pkgs; [
     usbutils
     openconnect
+    xwayland-satellite
   ];
 
   users.users.tsundoiii = {

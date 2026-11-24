@@ -14,7 +14,6 @@
   services = {
     fprintd.enable = true;
     upower.enable = true;
-    blueman.enable = true;
 
     keyd = {
       enable = true;

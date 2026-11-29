@@ -73,6 +73,7 @@
         usernamehw.errorlens
 
         jnoortheen.nix-ide
+        leanprover.lean4
         ms-python.python
         ms-python.black-formatter
         rust-lang.rust-analyzer

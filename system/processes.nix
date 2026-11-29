@@ -12,6 +12,7 @@
     automatic-timezoned.enable = true;
     xserver.enable = true;
     blueman.enable = true;
+    ipp-usb.enable = true;
 
     pipewire = {
       enable = true;
@@ -21,6 +22,12 @@
         enable = true;
         support32Bit = true;
       };
+    };
+
+    avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
     };
 
     printing = {

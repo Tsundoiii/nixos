@@ -11,7 +11,7 @@
   programs.home-manager.enable = true;
 
   home = {
-    stateVersion = "26.11";
+    stateVersion = "27.05";
 
     packages = with pkgs; [
       wev

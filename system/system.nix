@@ -1,12 +1,16 @@
 { pkgs, ... }:
 
 {
-  system.autoUpgrade = {
-    enable = true;
-    dates = "weekly";
-    persistent = true;
-    runGarbageCollection = true;
-    flags = [ "--recreate-lock-file" ];
+  system = {
+    stateVersion = "27.05";
+
+    autoUpgrade = {
+      enable = true;
+      dates = "weekly";
+      persistent = true;
+      runGarbageCollection = true;
+      flags = [ "--recreate-lock-file" ];
+    };
   };
 
   boot = {

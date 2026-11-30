@@ -16,9 +16,4 @@
       size = 8 * 1024;
     }
   ];
-
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
 }

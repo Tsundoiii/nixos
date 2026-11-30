@@ -11,7 +11,6 @@
     gvfs.enable = true;
     automatic-timezoned.enable = true;
     xserver.enable = true;
-    blueman.enable = true;
     ipp-usb.enable = true;
 
     pipewire = {

@@ -11,9 +11,15 @@
     "snd_pcsp"
   ];
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
   services = {
     fprintd.enable = true;
     upower.enable = true;
+    blueman.enable = true;
 
     keyd = {
       enable = true;

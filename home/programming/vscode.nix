@@ -35,7 +35,10 @@
             "default";
           "*.qrc" = "qt-core.qrcEditor";
         };
+
         "python.defaultInterpreterPath" = lib.getExe pkgs.python3;
+
+        "markdown.updateLinksOnFileMove.enabled" = "always";
 
         "qt-core.showWelcomePageOnActivation" = false;
 

@@ -7,7 +7,6 @@ import "blocks"
 PanelWindow {
     id: bar
     color: theme.bg0
-    implicitHeight: 40
 
     anchors {
         top: true
@@ -18,7 +17,6 @@ PanelWindow {
     RowLayout {
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-
         anchors.leftMargin: 5
 
         Network {}

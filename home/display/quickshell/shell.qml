@@ -15,9 +15,10 @@ ShellRoot {
             Background {
                 monitor: modelData
             }
-            
+
             Bar {
                 screen: modelData
+                implicitHeight: modelData.height * 0.04
             }
         }
     }

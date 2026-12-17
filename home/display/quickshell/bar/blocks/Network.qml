@@ -4,30 +4,28 @@ import Quickshell.Networking
 import "../../utils"
 
 Block {
-    color: Networking.connectivity === NetworkConnectivity.Full ? theme.yellow : theme.disabled(theme.yellow)
+    color: SystemTheme.statusColor(SystemTheme.colors.yellow, Networking.connectivity === NetworkConnectivity.Full)
 
     SystemText {
         id: name
+
         property NetworkDevice device
-        text: `${symbol()} ${text()}`
+
+        text: `${symbol()} ${connectivity()}`
 
         function symbol() {
             for (const device of Networking.devices.values) {
                 if (device.connected) {
                     this.device = device;
 
-                    if (device.type === DeviceType.Wired) {
-                        return "󰈁";
-                    } else {
-                        return "󰖩";
-                    }
+                    return device.type === DeviceType.Wired ? "󰈁" : "󰖩";
                 }
             }
 
             return "";
         }
 
-        function text() {
+        function connectivity() {
             let text = "";
 
             switch (Networking.connectivity) {

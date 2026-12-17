@@ -27,8 +27,8 @@ PanelWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             padding: 15
-            color: theme.fg
-            linkColor: theme.fg
+            color: SystemTheme.colors.fg
+            linkColor: SystemTheme.colors.fg
             wrapMode: Text.WordWrap
 
             font: {
@@ -38,7 +38,7 @@ PanelWindow {
             }
         }
 
-        function getAPOD(callback) {
+        Component.onCompleted: {
             const xhr = new XMLHttpRequest();
             let url = "https://science.nasa.gov/wp-json/wp/v2/apod-basic/";
 
@@ -59,8 +59,6 @@ PanelWindow {
 
             url += Qt.formatDate(date, "yyMMdd");
 
-            xhr.open("GET", url);
-
             xhr.onreadystatechange = function () {
                 if (xhr.status != 200) {
                     console.error(`APOD retrieval failed with error ${xhr.status}`);
@@ -68,19 +66,16 @@ PanelWindow {
                 }
 
                 if (xhr.readyState === XMLHttpRequest.DONE) {
-                    callback(JSON.parse(xhr.responseText));
+                    const response = JSON.parse(xhr.responseText);
+
+                    background.visible = true;
+                    picture.source = response.hdurl;
+                    explanation.text = `${response.date.slice(0, 4) != new Date().getFullYear() ? response.date + "\n" : ""}${response.explanation}`;
                 }
             };
 
+            xhr.open("GET", url);
             xhr.send();
         }
-
-        function setBackground(response) {
-            background.visible = true;
-            picture.source = response.hdurl;
-            explanation.text = `${response.date.slice(0, 4) != new Date().getFullYear() ? response.date + "\n" : ""}${response.explanation}`;
-        }
-
-        Component.onCompleted: getAPOD(setBackground)
     }
 }

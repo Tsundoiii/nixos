@@ -7,7 +7,7 @@ Block {
     property int percent: Math.round(UPower.displayDevice.percentage * 100)
 
     visible: UPower.displayDevice.isLaptopBattery
-    color: UPower.onBattery ? (percent <= 20 ? (percent <= 10 ? theme.red : theme.yellow) : theme.green) : theme.disabled(theme.green)
+    color: !UPower.onBattery || percent > 20 ? SystemTheme.statusColor(SystemTheme.colors.green, UPower.onBattery) : (percent <= 10 ? SystemTheme.colors.red : SystemTheme.colors.yellow)
 
     SystemText {
         property var symbols: {

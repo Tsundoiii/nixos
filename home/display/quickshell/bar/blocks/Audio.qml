@@ -4,12 +4,14 @@ import Quickshell.Services.Pipewire
 import "../../utils"
 
 Block {
+    id: audio
+
     property PwNode sink: Pipewire.defaultAudioSink
 
-    color: sink?.audio?.muted ? theme.disabled(theme.aqua) : theme.aqua
+    color: SystemTheme.statusColor(SystemTheme.colors.aqua, !sink?.audio?.muted)
 
     PwObjectTracker {
-        objects: [sink]
+        objects: [audio.sink]
     }
 
     SystemText {

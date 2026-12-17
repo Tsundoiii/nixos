@@ -1,9 +1,10 @@
 pragma Singleton
 
+import QtQuick
 import Quickshell
 
 Singleton {
-    readonly property var theme: {
+    readonly property var colors: {
         "bg_dim": "#1e2326",
         "bg0": "#272e33",
         "bg1": "#2e383c",
@@ -27,16 +28,10 @@ Singleton {
         "orange": "#e69875",
         "grey0": "#7a8478",
         "grey1": "#859289",
-        "grey2": "#9da9a0",
-        "statusline1": this.green,
-        "statusline2": this.fg,
-        "statusline3": this.red,
-        "disabled": function (color: color): color {
-            return `#40${color.substring(1)}`;
-        }
+        "grey2": "#9da9a0"
     }
 
-    function disabled(color: color): color {
-        return `#40${color.substring(1)}`;
+    function statusColor(color: color, enable: bool): color {
+        return enable ? color : Qt.rgba(color.r, color.g, color.b, 0.32);
     }
 }

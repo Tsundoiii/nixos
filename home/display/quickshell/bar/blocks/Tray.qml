@@ -1,29 +1,37 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
+import QtQml
 import Quickshell.Services.SystemTray
 
 import "../../utils"
 
 RowLayout {
+    id: tray
+
+    required property real blockHeight
+
     Repeater {
         model: SystemTray.items
 
         Block {
+            id: item
+
             required property SystemTrayItem modelData
 
-            color: theme.orange
+            color: SystemTheme.colors.orange
 
             RowLayout {
                 Image {
-                    id: icon
-                    source: modelData.icon
+                    source: item.modelData.icon
                     fillMode: Image.PreserveAspectFit
-                    Layout.preferredWidth: bar.height / 2
-                    Layout.preferredHeight: bar.height / 2
+                    Layout.preferredWidth: tray.blockHeight - item.margin * 2
+                    Layout.preferredHeight: tray.blockHeight - item.margin * 2
                 }
 
                 SystemText {
-                    text: modelData.tooltipDescription
+                    text: item.modelData.tooltipDescription
                     visible: text
                 }
             }

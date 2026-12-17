@@ -3,10 +3,15 @@ import QtQuick.Layouts
 import Quickshell
 
 import "blocks"
+import "../utils"
 
 PanelWindow {
     id: bar
-    color: theme.bg0
+
+    property real margin: height / 8
+    property real blockHeight: height * 0.75
+
+    color: SystemTheme.colors.bg0
 
     anchors {
         top: true
@@ -15,13 +20,20 @@ PanelWindow {
     }
 
     RowLayout {
+        spacing: bar.height / 8
+
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        anchors.leftMargin: 5
+        anchors.leftMargin: bar.margin
 
-        Network {}
+        Network {
+            implicitHeight: bar.blockHeight
+        }
 
-        Tray {}
+        Tray {
+            spacing: bar.height / 8
+            blockHeight: bar.blockHeight
+        }
     }
 
     Time {
@@ -29,13 +41,19 @@ PanelWindow {
     }
 
     RowLayout {
+        spacing: bar.height / 8
+
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        anchors.rightMargin: 5
+        anchors.rightMargin: bar.margin
 
-        Hardware {}
+        Hardware {
+            implicitHeight: bar.blockHeight
+        }
 
-        Audio {}
+        Audio {
+            implicitHeight: bar.blockHeight
+        }
 
         Battery {}
     }

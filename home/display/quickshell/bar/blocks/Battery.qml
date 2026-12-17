@@ -29,5 +29,6 @@ Block {
         }
 
         text: batteryPercent(parent.percent)
+        color: !UPower.onBattery ? SystemTheme.colors.fg : SystemTheme.colors.bg0
     }
 }

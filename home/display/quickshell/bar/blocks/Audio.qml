@@ -7,8 +7,9 @@ Block {
     id: audio
 
     property PwNode sink: Pipewire.defaultAudioSink
+    property bool enable: !sink?.audio?.muted
 
-    color: SystemTheme.statusColor(SystemTheme.colors.aqua, !sink?.audio?.muted)
+    color: SystemTheme.statusColor(SystemTheme.colors.aqua, enable)
 
     PwObjectTracker {
         objects: [audio.sink]
@@ -28,5 +29,6 @@ Block {
         }
 
         text: `${symbol(parent.sink)} ${Math.round(parent.sink?.audio?.volume * 100)}%`
+        color: !audio.enable ? SystemTheme.colors.fg : SystemTheme.colors.bg0
     }
 }

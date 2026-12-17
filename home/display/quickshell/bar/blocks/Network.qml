@@ -4,16 +4,19 @@ import Quickshell.Networking
 import "../../utils"
 
 Block {
-    color: SystemTheme.statusColor(SystemTheme.colors.yellow, Networking.connectivity === NetworkConnectivity.Full)
+    id: network
+
+    property bool status: Networking.connectivity === NetworkConnectivity.Full
+
+    color: SystemTheme.statusColor(SystemTheme.colors.yellow, status)
 
     SystemText {
-        id: name
-
         property NetworkDevice device
 
-        text: `${symbol()} ${connectivity()}`
+        text: `${connectionType()} ${connectivity()}`
+        color: network.status ? SystemTheme.colors.bg0 : SystemTheme.colors.fg
 
-        function symbol() {
+        function connectionType() {
             for (const device of Networking.devices.values) {
                 if (device.connected) {
                     this.device = device;

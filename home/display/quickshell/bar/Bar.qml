@@ -55,6 +55,8 @@ PanelWindow {
             implicitHeight: bar.blockHeight
         }
 
-        Battery {}
+        Battery {
+            implicitHeight: bar.blockHeight
+        }
     }
 }

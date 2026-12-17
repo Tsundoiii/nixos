@@ -18,7 +18,7 @@
 
     fonts.monospace = {
       package = pkgs.ioskeley-mono.nl;
-      name = "Ioskeley Mono NL";
+      name = "Ioskeley Mono NL, Symbols Nerd Font";
     };
   };
 }
